@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Route cables through openings and around complex meshes in Blender with NoiseBee AutoRoute.">
+  <title>NoiseBee AutoRoute · Cable Routing for Blender</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #edf9ff;
+      --muted: #a4b9ca;
+      --cyan: #47f0ff;
+      --edge: #244254;
+      --panel: #0a1620;
+      font-family: Inter, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(ellipse at 70% 8%, #0c2739 0, transparent 32rem), linear-gradient(#010207, #05070e);
+      line-height: 1.6;
+    }
+    .wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+    a { color: var(--cyan); text-underline-offset: .25em; }
+    a:focus-visible, video:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+    header { background: #050a12; border-bottom: 1px solid var(--edge); }
+    nav { display: flex; gap: .75rem 1.6rem; padding-block: 1rem; align-items: baseline; flex-wrap: wrap; }
+    nav a { font-size: .88rem; text-decoration: none; }
+    nav a:first-child { margin-right: auto; color: var(--ink); font-weight: 850; letter-spacing: .05em; }
+    nav a:hover, footer a:hover { text-decoration: underline; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      gap: clamp(1.75rem, 5vw, 4rem);
+      align-items: center;
+      padding-block: clamp(3rem, 9vw, 7rem);
+    }
+    h1, h2 {
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: .96;
+      letter-spacing: -.035em;
+      margin: 0;
+    }
+    .hero > div { container-type: inline-size; }
+    h1 {
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      font-size: clamp(1.75rem, 14cqi, 5rem);
+      overflow-wrap: anywhere;
+    }
+    h2 { font-size: clamp(2.2rem, 6vw, 4rem); }
+    h3 { margin: 0 0 .45rem; line-height: 1.2; }
+    .accent { color: var(--cyan); }
+    .kicker { color: var(--cyan); font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    p { margin: .85rem 0 0; color: var(--muted); }
+    .button {
+      display: inline-block;
+      margin-top: 1.4rem;
+      padding: .65rem 1.15rem;
+      background: var(--cyan);
+      border: 1px solid var(--cyan);
+      color: #04131b;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .button:hover { background: #a2f9ff; }
+    .button.secondary { background: #0b2637; border-color: #42728b; color: var(--ink); }
+    .button.secondary:hover { background: #183f51; }
+    .tags { display: flex; flex-wrap: wrap; padding: 0; gap: .5rem; margin: 1.5rem 0 0; list-style: none; }
+    .tags li { border: 1px solid var(--edge); background: #081522; padding: .2rem .55rem; font-size: .8rem; color: var(--muted); }
+    figure { margin: 0; }
+    img, video { display: block; width: 100%; height: auto; }
+    .hero figure, video { border: 1px solid #3c728b; box-shadow: 0 0 2.7rem #1bd9ff22; }
+    section.band { border-top: 1px solid var(--edge); padding-block: clamp(2.5rem, 7vw, 5rem); }
+    .lede { max-width: 62ch; }
+    .workflow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; padding-left: 1.25rem; margin: 1.75rem 0 0; }
+    .workflow li { padding-left: .35rem; }
+    .workflow li::marker { color: var(--cyan); font-weight: bold; }
+    .workflow p { margin-top: 0; }
+    video { margin-top: 1.55rem; background: #05070e; }
+    .feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      gap: clamp(1rem, 4vw, 2.75rem);
+      align-items: center;
+      margin-top: 1.4rem;
+      padding: clamp(1rem, 3vw, 2rem);
+      background: linear-gradient(120deg, #0b1c29, var(--panel));
+      border-left: 2px solid #4fc4df;
+    }
+    .feature img { border: 1px solid var(--edge); }
+    .downloads { display: flex; flex-wrap: wrap; gap: .65rem; }
+    footer { border-top: 1px solid var(--edge); padding-block: 1.5rem; color: var(--muted); font-size: .88rem; }
+    @media (max-width: 710px) {
+      .hero, .feature { grid-template-columns: 1fr; }
+      .workflow { grid-template-columns: 1fr; gap: .8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Page sections">
+      <a href="#top">NOISEBEE AUTOROUTE</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#demo">Video</a>
+      <a href="#features">Features</a>
+      <a href="#downloads">Files</a>
+    </nav>
+  </header>
+
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">Cable routing add-on for Blender</p>
+        <h1>NoiseBee <span class="accent">AutoRoute</span></h1>
+        <p>Route cables through openings, around curved surfaces, and to multiple destinations. Set the clearance and bend limits, then adjust the layout with live updates.</p>
+        <a class="button" href="#demo">Watch the demo</a>
+        <ul class="tags" aria-label="Routing capabilities">
+          <li>Through Holes</li>
+          <li>Follow Mesh Surface</li>
+          <li>Live Update</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="poster.jpg" alt="The AutoRoute demo scene with separate cable routes around a cylinder and through a perforated plate.">
+      </figure>
+    </div>
+
+    <section id="workflow" class="band">
+      <h2>Build a route</h2>
+      <ol class="workflow">
+        <li><h3>Set Start and End</h3><p>Create markers or pick objects already in your scene.</p></li>
+        <li><h3>Choose the geometry</h3><p>Add obstacles, select openings, or assign a surface to follow.</p></li>
+        <li><h3>Generate and refine</h3><p>Build the cable, check the clearance, and move the End with live updates enabled.</p></li>
+      </ol>
+    </section>
+
+    <section id="demo" class="band">
+      <h2>See AutoRoute in motion</h2>
+      <p class="lede">Watch a cable pass through a perforated plate, another follow a cylinder, and the route update as its End moves.</p>
+      <video controls playsinline preload="metadata" poster="poster.jpg" aria-label="NoiseBee AutoRoute launch demo">
+        <source src="launch.mp4" type="video/mp4">
+        <track kind="captions" src="launch.vtt" srclang="en" label="English">
+        <a href="launch.mp4">Open the demo video</a>
+      </video>
+    </section>
+
+    <section id="features" class="band">
+      <h2>Fit the cable to the scene</h2>
+      <article class="feature">
+        <img loading="lazy" src="holes.jpg" alt="A blue cable passing through a circular opening in the demo plate.">
+        <div>
+          <h3>Through Holes</h3>
+          <p>Scan a mesh for openings and choose which ones the cable should use. Center it in a verified opening or position it closer to the rim within the available clearance.</p>
+        </div>
+      </article>
+      <article class="feature">
+        <img loading="lazy" src="surface.jpg" alt="The demo cable following the side of a cylinder.">
+        <div>
+          <h3>Follow Mesh Surface</h3>
+          <p>Assign a mesh and choose the side the cable should follow. The route can trace accessible crests and valleys where the clearance and bend limits allow.</p>
+          <p>For a circular cylinder, set <strong>Windings</strong> to <strong>0.5</strong> for a half turn or <strong>1</strong> for a full turn. Use a cylinder aligned with its local Z axis and leave the hole selection empty for that destination.</p>
+        </div>
+      </article>
+      <article class="feature">
+        <img loading="lazy" src="live.jpg" alt="Separate cable routes in the Blender demo during endpoint movement.">
+        <div>
+          <h3>Live updates and multiple destinations</h3>
+          <p>Build independent cables from a shared Start and move each End to update its route. Assign holes or a surface to each destination and run <strong>Check Cable Collisions</strong> to inspect contact between cables.</p>
+        </div>
+      </article>
+      <article class="feature">
+        <div>
+          <h3>Orthogonal and Free 3D routes</h3>
+          <p>Choose axis-aligned runs for cabinet wiring or angled paths for machinery and props. Adjust diameter, wall gap, and minimum bend radius to suit the geometry.</p>
+        </div>
+        <div>
+          <h3>Connectors, clips, and materials</h3>
+          <p>Finish cables with visible connectors and clips. Set materials and control cable growth with the animation tools.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="downloads" class="band">
+      <h2>Try the example scene</h2>
+      <p class="lede">Open the demo with NoiseBee AutoRoute enabled. The English guide covers installation and the controls for holes, surfaces, windings, and live updates.</p>
+      <div class="downloads">
+        <a class="button" href="NoiseBee%20AutoRoute%20Demo.blend" download>Download the demo .blend</a>
+        <a class="button secondary" href="USER_GUIDE.md" download>Download the English guide</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">NoiseBee AutoRoute for Blender <span aria-hidden="true">·</span> <a href="#top">Back to top</a></div>
+  </footer>
+</body>
+</html>

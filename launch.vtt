@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+NoiseBee AutoRoute. Set Start and End to build a routed cable in Blender.
+
+00:00:06.000 --> 00:00:16.000
+The blue cable passes through a verified opening in a perforated plate.
+
+00:00:16.000 --> 00:00:26.000
+The orange cable follows the curved wall of a cylinder.
+
+00:00:26.000 --> 00:00:36.000
+As the orange End marker moves, the cable recalculates along the cylinder.
+
+00:00:36.000 --> 00:00:45.000
+One Start can serve multiple destinations, with routing through openings and along surfaces.
